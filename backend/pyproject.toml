@@ -1,0 +1,24 @@
+[project]
+name = "tria-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "anthropic>=0.84.0",
+    "apscheduler>=3.11.2",
+    "fastapi>=0.135.1",
+    "feedparser>=6.0.12",
+    "finnhub-python>=2.4.27",
+    "fredapi>=0.5.2",
+    "httpx>=0.28.1",
+    "pandas>=2.3.3",
+    "pandas-ta>=0.4.71b0",
+    "praw>=7.8.1",
+    "python-dotenv>=1.2.2",
+    "requests>=2.32.5",
+    "uvicorn[standard]>=0.42.0",
+    "websockets>=16.0",
+    "yfinance>=1.2.0",
+]
