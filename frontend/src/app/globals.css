@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #0b0e11;
+  --color-bg-secondary: #12161c;
+  --color-bg-tertiary: #1a1f28;
+  --color-bg-hover: #222834;
+  --color-border: #2a3040;
+  --color-border-bright: #3a4258;
+
+  --color-text-primary: #e8ecf1;
+  --color-text-secondary: #8892a4;
+  --color-text-muted: #565f73;
+
+  --color-bull: #00dc82;
+  --color-bull-dim: #00dc8220;
+  --color-bear: #ef4444;
+  --color-bear-dim: #ef444420;
+  --color-neutral: #f59e0b;
+  --color-neutral-dim: #f59e0b20;
+
+  --color-accent: #6366f1;
+  --color-accent-dim: #6366f120;
+
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap");
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated glow for active signals */
+@keyframes pulse-bull {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 220, 130, 0.3); }
+  50% { box-shadow: 0 0 12px 4px rgba(0, 220, 130, 0.15); }
+}
+
+@keyframes pulse-bear {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+  50% { box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.15); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
