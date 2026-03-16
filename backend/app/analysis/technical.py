@@ -108,10 +108,10 @@ def generate_technical_score(df: pd.DataFrame) -> dict:
             signals["ma_cross"] = {"signal": "neutral", "score": 0.0}
         scores.append(signals["ma_cross"]["score"])
 
-    # 4. Bollinger Bands
-    bb_upper = latest.get("BBU_20_2.0")
-    bb_lower = latest.get("BBL_20_2.0")
-    bb_mid = latest.get("BBM_20_2.0")
+    # 4. Bollinger Bands (column name varies by pandas-ta version)
+    bb_upper = next((latest.get(c) for c in latest.index if c.startswith("BBU_")), None)
+    bb_lower = next((latest.get(c) for c in latest.index if c.startswith("BBL_")), None)
+    bb_mid = next((latest.get(c) for c in latest.index if c.startswith("BBM_")), None)
     if bb_upper is not None and bb_lower is not None and price is not None:
         if not pd.isna(bb_upper) and not pd.isna(bb_lower):
             bb_range = bb_upper - bb_lower
