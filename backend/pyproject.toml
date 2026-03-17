@@ -13,6 +13,7 @@ dependencies = [
     "finnhub-python>=2.4.27",
     "fredapi>=0.5.2",
     "httpx>=0.28.1",
+    "instructor>=1.14",
     "pandas>=2.3.3",
     "pandas-ta>=0.4.71b0",
     "praw>=7.8.1",
@@ -22,6 +23,9 @@ dependencies = [
     "websockets>=16.0",
     "yfinance>=1.2.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
 
 [dependency-groups]
 dev = [

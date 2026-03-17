@@ -13,8 +13,12 @@ DATA_DIR.mkdir(exist_ok=True)
 
 
 class Settings:
-    # Claude API
+    # LLM Provider: "ollama" (free local), "groq" (free cloud), "anthropic" (paid)
+    LLM_PROVIDER: str = os.getenv("LLM_PROVIDER", "ollama")
     ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "")
+    GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
+    OLLAMA_MODEL: str = os.getenv("OLLAMA_MODEL", "llama3.1")
+    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     # Market Data
     FINNHUB_API_KEY: str = os.getenv("FINNHUB_API_KEY", "")
@@ -43,6 +47,14 @@ class Settings:
     WEIGHT_SENTIMENT: float = 0.25
     WEIGHT_FUNDAMENTAL: float = 0.25
     WEIGHT_GEOPOLITICAL: float = 0.15
+
+    # Agent models (env-configurable for provider switching)
+    AGENT_MODEL_ANALYST: str = os.getenv("AGENT_MODEL_ANALYST", "claude-sonnet-4-6")
+    AGENT_MODEL_SYNTHESIZER: str = os.getenv("AGENT_MODEL_SYNTHESIZER", "claude-opus-4-6")
+
+    # Agent max tokens
+    AGENT_MAX_TOKENS_ANALYST: int = 4096
+    AGENT_MAX_TOKENS_SYNTHESIZER: int = 16000
 
 
 settings = Settings()
